@@ -7,13 +7,15 @@ export default function App() {
 
   // Load notes
   useEffect(() => {
-    axios.get("http://localhost:5000/notes").then((res) => setNotes(res.data));
+    axios.get(`${import.meta.env.VITE_API_URL}/notes`).then((res) => setNotes(res.data));
   }, []);
+
+  
 
   const addNote = async () => {
     if (!note.trim()) return;
 
-    const res = await axios.post("http://localhost:5000/notes", {
+    const res = await axios.post(`${import.meta.env.VITE_API_URL}/notes`, {
       content: note,
     });
 
